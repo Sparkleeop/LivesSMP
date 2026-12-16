@@ -6,7 +6,6 @@ import me.sparklee.LivesSMP.utils.MessageManager;
 import me.sparklee.LivesSMP.utils.Scheduler;
 import io.papermc.paper.ban.BanListType;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.ban.ProfileBanList;
@@ -17,8 +16,6 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 public class ReviveCommand implements CommandExecutor {
-
-    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
 
     private final LivesSMP plugin;
 
@@ -100,10 +97,10 @@ public class ReviveCommand implements CommandExecutor {
         plugin.getPlayerManager().setLives(target.getUniqueId(), 1);
 
         var profile = target.getPlayerProfile();
-        Component broadcast = LEGACY.deserialize(MessageManager.formatPlaceholders(
+        Component broadcast = MessageManager.formatPlaceholders(
                 MessageManager.get("revive-broadcast", "&#FF9F68⚡ &e%player% &7has revived &b%target% &7using a Revive Crystal!"),
                 player.getName(), targetName, 1
-        ));
+        );
 
         // The ban list is shared global state; pardon + broadcast on the global region thread.
         Scheduler.global(() -> {
@@ -121,7 +118,7 @@ public class ReviveCommand implements CommandExecutor {
 
         if (target.isOnline() && target.getPlayer() != null) {
             Player onlineTarget = target.getPlayer();
-            String message = MessageManager.formatPlaceholders(
+            Component message = MessageManager.formatPlaceholders(
                     MessageManager.get("revive-target", "&aYou've been revived by &e%player%&a!"),
                     player.getName(), targetName, 1
             );

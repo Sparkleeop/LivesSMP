@@ -86,7 +86,7 @@ public class JoinListener implements Listener {
 
                 // Unbanned externally — restore the player's starting lives.
                 plugin.getPlayerManager().setLives(player, startingLives);
-                String message = MessageManager.formatPlaceholders(
+                var message = MessageManager.formatPlaceholders(
                         MessageManager.get("auto-revive", "&aYou were revived and restored to &e%lives% &alives!"),
                         player.getName(), null, startingLives
                 );

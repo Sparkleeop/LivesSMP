@@ -25,14 +25,15 @@ public class LivesCommand implements CommandExecutor {
 
         int lives = plugin.getPlayerManager().getLives(player);
 
-        String message = MessageManager.formatPlaceholders(
+        var message = MessageManager.formatPlaceholders(
                 MessageManager.get("lives-display", "&7You currently have &e%lives% &7lives remaining. %hearts%"),
                 player.getName(), null, lives
-        ).replace("%hearts%", Messages.hearts(lives));
+        );
+        message = MessageManager.replace(message, "%hearts%", Messages.hearts(lives));
 
-        player.sendMessage(" ");
+        player.sendMessage(net.kyori.adventure.text.Component.empty());
         player.sendMessage(message);
-        player.sendMessage(" ");
+        player.sendMessage(net.kyori.adventure.text.Component.empty());
         return true;
     }
 }

@@ -44,16 +44,17 @@ public class CheckLivesCommand implements CommandExecutor {
         }
         int lives = stored;
 
-        sender.sendMessage(" ");
-        sender.sendMessage(MessageManager.formatPlaceholders(
+        var livesMessage = MessageManager.formatPlaceholders(
                 MessageManager.get("check-lives", "&6%target% &fcurrently has: %hearts%"),
                 sender.getName(), targetName, lives
-        ).replace("%hearts%", Messages.hearts(lives)));
+        );
+        sender.sendMessage(MessageManager.replace(
+                livesMessage, "%hearts%", Messages.hearts(lives)
+        ));
         sender.sendMessage(MessageManager.formatPlaceholders(
                 MessageManager.get("check-lives-remaining", "&7Lives remaining: &e%lives%"),
                 sender.getName(), targetName, lives
         ));
-        sender.sendMessage(" ");
         return true;
     }
 }

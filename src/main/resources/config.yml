@@ -8,7 +8,7 @@
 # ─────────────────────────────────────────────────────────
 # DO NOT TOUCH
 # ─────────────────────────────────────────────────────────
-config-version: 9
+config-version: 10
 
 # ───────────────────────────────────────────────
 # Update Checker
@@ -19,10 +19,11 @@ check-for-updates: true
 
 # ─────────────────────────────────────────────────────────
 # Plugin message prefix
-# Supports '&' color codes (e.g., &6 = gold, &f = white)
+# Supports MiniMessage tags (e.g. <gold>, <gradient:red:blue>), legacy '&' colors,
+# and &#RRGGBB hex colors. Legacy and MiniMessage syntax may be mixed.
 # Appears in front of most chat messages sent by this plugin.
 # ─────────────────────────────────────────────────────────
-prefix: "&6[LivesSMP] &f"
+prefix: "<gold>[LivesSMP] <white>"
 
 # ─────────────────────────────────────────────────────────
 # How many lives new players start with.
@@ -124,12 +125,13 @@ life-withdraw:
 
 # ─────────────────────────────────────────────────────────
 # Plugin Messages
-# Supports & color codes and hex colors using &#RRGGBB (e.g. &#FF9F68)
+# Supports MiniMessage tags, legacy '&' color codes and &#RRGGBB hex colors.
+# Example: '<gradient:#ff9f68:#ff4c4c>text</gradient>'
 # ─────────────────────────────────────────────────────────
 messages:
   only-player: "&cOnly players can use this command!"
 
-  join-new: "&aWelcome to Lives SMP! You’ve been given &e%lives% lives&a."
+  join-new: "<green>Welcome to Lives SMP! You’ve been given <yellow>%lives% lives<green>."
   join-return: "&7Welcome back! You currently have &e%lives% &7lives."
 
   life-lost: "&cYou lost a life! &7Lives remaining: &e%lives%"
@@ -145,7 +147,7 @@ messages:
   revive-error: "&cCould not read that player's data. Please try again."
   auto-revive: "&aYou were revived and restored to &e%lives% &alives!"
 
-  lives-display: "&7You currently have &e%lives% &7lives remaining. %hearts%"
+  lives-display: "<gray>You currently have <yellow>%lives% <gray>lives remaining. %hearts%"
 
   check-lives: "&6%target% &fcurrently has: %hearts%"
   check-lives-remaining: "&7Lives remaining: &e%lives%"

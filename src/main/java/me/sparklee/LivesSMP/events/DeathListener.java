@@ -7,7 +7,6 @@ import me.sparklee.LivesSMP.utils.Messages;
 import me.sparklee.LivesSMP.utils.Scheduler;
 import io.papermc.paper.ban.BanListType;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.ban.ProfileBanList;
 import org.bukkit.entity.Player;
@@ -23,8 +22,6 @@ import java.util.regex.Pattern;
 public class DeathListener implements Listener {
 
     private static final Pattern DURATION_PATTERN = Pattern.compile("(\\d+)([mhd])", Pattern.CASE_INSENSITIVE);
-    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
-
     private final LivesSMP plugin;
 
     public DeathListener(LivesSMP plugin) {
@@ -90,10 +87,10 @@ public class DeathListener implements Listener {
         ));
 
         if (plugin.getConfig().getBoolean("life-steal.broadcast", true)) {
-            Component broadcast = LEGACY.deserialize(MessageManager.formatPlaceholders(
+            Component broadcast = MessageManager.formatPlaceholders(
                     MessageManager.get("life-steal-broadcast", "&#FF9F68⚔ &e%player% &7stole &c%amount% &7life(s) from &e%target%!"),
                     killer.getName(), victim.getName(), killerAfter, gained
-            ));
+            );
             Scheduler.global(() -> Bukkit.broadcast(broadcast));
         }
 
@@ -114,15 +111,17 @@ public class DeathListener implements Listener {
         }
 
         Date finalExpires = expires;
-        String banReason = Messages.strip(
-                MessageManager.get("no-lives-left", "&c☠ You've lost all of your lives!")
+        String banReason = Messages.strip(MessageManager.get(
+                "no-lives-left", "&c☠ You've lost all of your lives!"
+        ));
+        Component kickComponent = MessageManager.getComponent(
+                temporary ? "ban-temp-message" : "ban-permanent-message",
+                temporary
+                        ? "&c☠ You've lost all your lives!\n&7You are banned for a limited time."
+                        : "&c☠ You've lost all your lives!\n&7You are now banned until someone revives you."
         );
-        String kickMessage = temporary
-                ? MessageManager.get("ban-temp-message", "&c☠ You've lost all your lives!\n&7You are banned for a limited time.")
-                : MessageManager.get("ban-permanent-message", "&c☠ You've lost all your lives!\n&7You are now banned until someone revives you.");
 
         var profile = player.getPlayerProfile();
-        Component kickComponent = LEGACY.deserialize(kickMessage);
         String playerName = player.getName();
 
         // The ban list is shared global state, so mutate it on the global region thread.

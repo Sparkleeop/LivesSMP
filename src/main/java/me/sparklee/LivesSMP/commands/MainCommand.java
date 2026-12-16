@@ -2,6 +2,7 @@ package me.sparklee.LivesSMP.commands;
 
 import me.sparklee.LivesSMP.LivesSMP;
 import me.sparklee.LivesSMP.utils.MessageManager;
+import me.sparklee.LivesSMP.utils.Messages;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -44,24 +45,24 @@ public class MainCommand implements CommandExecutor {
     }
 
     private void showHelp(CommandSender sender) {
-        sender.sendMessage(" ");
-        sender.sendMessage("§6§lLivesSMP §7v" + plugin.getPluginMeta().getVersion());
-        sender.sendMessage("§7Created by §eSparklee");
-        sender.sendMessage(" ");
-        sender.sendMessage("§6§lCommands:");
-        sender.sendMessage("§7----------------------------------");
-        sender.sendMessage("§e/lives §7– Check your remaining lives");
-        sender.sendMessage("§e/revive <player> §7– Revive a banned player using a Revive Crystal");
-        sender.sendMessage("§e/addlives <player> <amount> §7– Add lives to a player");
-        sender.sendMessage("§e/removelives <player> <amount> §7– Remove lives from a player");
-        sender.sendMessage("§e/setlives <player> <amount> §7– Set a player's lives");
-        sender.sendMessage("§e/checklives <player> §7– Check another player's lives");
-        sender.sendMessage("§e/withdrawlife <amount> §7– Withdraw lives into Life Shards");
-        sender.sendMessage("§e/toplives §7– View the leaderboard of top players");
-        sender.sendMessage("§e/livessmpreload §7– Reload the plugin configuration");
-        sender.sendMessage(" ");
-        sender.sendMessage("§7All commands also work via §e/livessmp <subcommand>§7!");
-        sender.sendMessage("§7----------------------------------");
-        sender.sendMessage(" ");
+        sender.sendMessage(Messages.component(" "));
+        sender.sendMessage(Messages.component("<gold><bold>LivesSMP</bold> <gray>v" + plugin.getPluginMeta().getVersion()));
+        sender.sendMessage(Messages.component("<gray>Created by <yellow>Sparklee"));
+        sender.sendMessage(Messages.component(" "));
+        sender.sendMessage(Messages.component("<gold><bold>Commands:</bold>"));
+        sender.sendMessage(Messages.component("<gray>----------------------------------"));
+        sender.sendMessage(Messages.component("<yellow>/lives <gray>– Check your remaining lives"));
+        sender.sendMessage(Messages.component("<yellow>/revive &lt;player&gt; <gray>– Revive a banned player using a Revive Crystal"));
+        sender.sendMessage(Messages.component("<yellow>/addlives &lt;player&gt; &lt;amount&gt; <gray>– Add lives to a player"));
+        sender.sendMessage(Messages.component("<yellow>/removelives &lt;player&gt; &lt;amount&gt; <gray>– Remove lives from a player"));
+        sender.sendMessage(Messages.component("<yellow>/setlives &lt;player&gt; &lt;amount&gt; <gray>– Set a player's lives"));
+        sender.sendMessage(Messages.component("<yellow>/checklives &lt;player&gt; <gray>– Check another player's lives"));
+        sender.sendMessage(Messages.component("<yellow>/withdrawlife &lt;amount&gt; <gray>– Withdraw lives into Life Shards"));
+        sender.sendMessage(Messages.component("<yellow>/toplives <gray>– View the leaderboard of top players"));
+        sender.sendMessage(Messages.component("<yellow>/livessmpreload <gray>– Reload the plugin configuration"));
+        sender.sendMessage(Messages.component(" "));
+        sender.sendMessage(Messages.component("<gray>All commands also work via <yellow>/livessmp <subcommand><gray>!"));
+        sender.sendMessage(Messages.component("<gray>----------------------------------"));
+        sender.sendMessage(Messages.component(" "));
     }
 }

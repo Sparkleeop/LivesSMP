@@ -4,9 +4,7 @@ import me.sparklee.LivesSMP.LivesSMP;
 import me.sparklee.LivesSMP.data.PlayerManager;
 import me.sparklee.LivesSMP.utils.Keys;
 import me.sparklee.LivesSMP.utils.MessageManager;
-import me.sparklee.LivesSMP.utils.Messages;
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -21,8 +19,6 @@ import java.util.List;
 import java.util.Map;
 
 public class WithdrawLifeCommand implements CommandExecutor {
-
-    private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
 
     // 36 inventory slots * 64 items — a hard upper bound for a single withdrawal.
     private static final int MAX_WITHDRAW = 2304;
@@ -116,11 +112,9 @@ public class WithdrawLifeCommand implements CommandExecutor {
 
     private List<ItemStack> createShards(Material material, int amount) {
         String rawName = plugin.getConfig().getString("life-withdraw.item.name", "&#FF4C4C❤ Life Shard");
-        String name = Messages.color(rawName);
-
         List<Component> lore = new ArrayList<>();
         for (String line : plugin.getConfig().getStringList("life-withdraw.item.lore")) {
-            lore.add(LEGACY.deserialize(Messages.color(line)));
+            lore.add(MessageManager.parse(line));
         }
 
         int maxStack = Math.max(1, material.getMaxStackSize());
@@ -133,8 +127,8 @@ public class WithdrawLifeCommand implements CommandExecutor {
             ItemMeta meta = item.getItemMeta();
 
             if (meta != null) {
-                if (name != null && !name.isBlank()) {
-                    meta.displayName(LEGACY.deserialize(name));
+                if (rawName != null && !rawName.isBlank()) {
+                    meta.displayName(MessageManager.parse(rawName));
                 }
                 if (!lore.isEmpty()) {
                     meta.lore(lore);

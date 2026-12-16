@@ -1,6 +1,8 @@
 package me.sparklee.LivesSMP.utils;
 
 import me.sparklee.LivesSMP.LivesSMP;
+import me.sparklee.LivesSMP.utils.Messages;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -97,12 +99,13 @@ public class UpdateChecker implements Listener {
         Player player = event.getPlayer();
         if (player.isOp() || player.hasPermission("livessmp.admin")) {
             Scheduler.entityLater(player, () -> {
-                player.sendMessage("§8§m--------------------------------------------------");
-                player.sendMessage("§6§lLivesSMP §7– §eNew update available!");
-                player.sendMessage("§7You are running §f" + plugin.getPluginMeta().getVersion()
-                        + " §7but §a" + latestVersion + " §7is available.");
-                player.sendMessage("§eDownload it here: §fhttps://www.spigotmc.org/resources/" + resourceId);
-                player.sendMessage("§8§m--------------------------------------------------");
+                player.sendMessage(Messages.component("<dark_gray><st>--------------------------------------------------"));
+                player.sendMessage(Messages.component("<gold><bold>LivesSMP</bold> <gray>– <yellow>New update available!"));
+                player.sendMessage(Messages.component("<gray>You are running <white>" + plugin.getPluginMeta().getVersion()
+                        + " <gray>but <green>" + latestVersion + " <gray>is available."));
+                player.sendMessage(Component.text("Download it here: https://www.spigotmc.org/resources/" + resourceId)
+                        .color(net.kyori.adventure.text.format.NamedTextColor.YELLOW));
+                player.sendMessage(Messages.component("<dark_gray><st>--------------------------------------------------"));
             }, 60L);
         }
     }

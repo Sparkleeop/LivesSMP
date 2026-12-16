@@ -2,6 +2,7 @@ package me.sparklee.LivesSMP.commands;
 
 import me.sparklee.LivesSMP.LivesSMP;
 import me.sparklee.LivesSMP.utils.MessageManager;
+import me.sparklee.LivesSMP.utils.Messages;
 import me.sparklee.LivesSMP.utils.Scheduler;
 import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
@@ -43,14 +44,14 @@ public class TopLivesCommand implements CommandExecutor {
             return;
         }
 
-        sender.sendMessage(" ");
-        sender.sendMessage("§6§lTop Players by Lives:");
-        sender.sendMessage("§7------------------------------------");
+        sender.sendMessage(net.kyori.adventure.text.Component.empty());
+        sender.sendMessage(Messages.component("<gold><bold>Top Players by Lives:</bold>"));
+        sender.sendMessage(Messages.component("<gray>------------------------------------"));
 
         if (top.isEmpty()) {
             sender.sendMessage(MessageManager.get("leaderboard-empty", "&7No player data found yet!"));
-            sender.sendMessage("§7------------------------------------");
-            sender.sendMessage(" ");
+            sender.sendMessage(Messages.component("<gray>------------------------------------"));
+            sender.sendMessage(net.kyori.adventure.text.Component.empty());
             return;
         }
 
@@ -62,11 +63,12 @@ public class TopLivesCommand implements CommandExecutor {
                 name = entry.getKey().toString().substring(0, 8);
             }
 
-            sender.sendMessage("§e#" + rank + " §f" + name + " §7— §c" + entry.getValue() + " ♥");
+            sender.sendMessage(Messages.component("<yellow>#" + rank + " <white>" + name
+                    + " <gray>— <red>" + entry.getValue() + " ♥"));
             rank++;
         }
 
-        sender.sendMessage("§7------------------------------------");
-        sender.sendMessage(" ");
+        sender.sendMessage(Messages.component("<gray>------------------------------------"));
+        sender.sendMessage(net.kyori.adventure.text.Component.empty());
     }
 }
